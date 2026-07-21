@@ -1,0 +1,30 @@
+{
+  "name": "dishacloud-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "dishacloud.com — cloud software studio. Build. Scale. Elevate.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "aos": "^2.3.4",
+    "framer-motion": "11.11.9",
+    "lenis": "1.1.14",
+    "next": "14.2.15",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@types/aos": "^3.0.8",
+    "@types/node": "20.14.10",
+    "@types/react": "18.3.3",
+    "@types/react-dom": "18.3.0",
+    "typescript": "5.5.3"
+  },
+  "engines": {
+    "node": ">=18.17.0"
+  }
+}
