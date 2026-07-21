@@ -1,7 +1,7 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { useEffect, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
 import { GMAIL_DEMO } from "@/lib/contact";
 
 type Feat = {
@@ -122,19 +122,37 @@ function Card({ f, onClick }: { f: Feat; onClick: () => void }) {
 export default function FeatureCarousel() {
   const reduce = useReducedMotion();
   const [selected, setSelected] = useState<Feat | null>(null);
+  const [closing, setClosing] = useState(false);
   const [paused, setPaused] = useState(false);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const loop = [...FEATURES, ...FEATURES];
+
+  const open = (f: Feat) => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    setClosing(false);
+    setSelected(f);
+  };
+  const close = () => {
+    setClosing(true);
+    closeTimer.current = setTimeout(() => {
+      setSelected(null);
+      setClosing(false);
+    }, 220);
+  };
 
   useEffect(() => {
     if (!selected) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setSelected(null);
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && close();
     document.addEventListener("keydown", onKey);
     document.body.style.overflow = "hidden";
     return () => {
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = "";
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selected]);
+
+  useEffect(() => () => { if (closeTimer.current) clearTimeout(closeTimer.current); }, []);
 
   const running = !paused && !selected && !reduce;
 
@@ -161,20 +179,18 @@ export default function FeatureCarousel() {
         <div className="fcar-fade fcar-fade--r" aria-hidden />
         <div className="fcar-track" style={{ animationPlayState: running ? "running" : "paused" }}>
           {loop.map((f, i) => (
-            <Card key={`${f.title}-${i}`} f={f} onClick={() => setSelected(f)} />
+            <Card key={`${f.title}-${i}`} f={f} onClick={() => open(f)} />
           ))}
         </div>
       </div>
 
-      <AnimatePresence>
-        {selected && (
+      {selected && (
           <motion.div
             className="fmodal"
             initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
-            onClick={() => setSelected(null)}
+            animate={{ opacity: closing ? 0 : 1 }}
+            transition={{ duration: 0.22 }}
+            onClick={close}
             role="dialog"
             aria-modal="true"
             aria-label={selected.title}
@@ -182,12 +198,11 @@ export default function FeatureCarousel() {
             <motion.div
               className="fmodal__panel"
               initial={reduce ? { opacity: 0 } : { opacity: 0, y: 40, scale: 0.94 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={reduce ? { opacity: 0 } : { opacity: 0, y: 24, scale: 0.96 }}
+              animate={reduce ? { opacity: closing ? 0 : 1 } : (closing ? { opacity: 0, y: 24, scale: 0.96 } : { opacity: 1, y: 0, scale: 1 })}
               transition={{ type: "spring", stiffness: 260, damping: 26 }}
               onClick={(e) => e.stopPropagation()}
             >
-              <button className="fmodal__close" onClick={() => setSelected(null)} aria-label="Close">
+              <button className="fmodal__close" onClick={close} aria-label="Close">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
               </button>
 
@@ -216,14 +231,13 @@ export default function FeatureCarousel() {
                 ))}
               </ul>
 
-              <a href={GMAIL_DEMO} target="_blank" rel="noopener noreferrer" className="btn btn-primary" style={{ marginTop: 4 }} onClick={() => setSelected(null)}>
+              <a href={GMAIL_DEMO} target="_blank" rel="noopener noreferrer" className="btn btn-primary" style={{ marginTop: 4 }} onClick={close}>
                 Book a demo
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
               </a>
             </motion.div>
           </motion.div>
         )}
-      </AnimatePresence>
     </section>
   );
 }
