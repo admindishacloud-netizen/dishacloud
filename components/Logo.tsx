@@ -20,18 +20,18 @@ export function LogoMark({
       <defs>
         <linearGradient id="dc-grad" x1="20" y1="20" x2="112" y2="80" gradientUnits="userSpaceOnUse">
           <stop stopColor="#00B8FF" />
-          <stop offset="1" stopColor="#2E7BFF" />
+          <stop offset="1" stopColor="#00D084" />
         </linearGradient>
       </defs>
 
-      {/* speed lines */}
+      {/* speed lines — cyan, blue, green (brand palette) */}
       <g strokeLinecap="round">
         <line x1="10" y1="34" x2="36" y2="34" stroke="#00B8FF" strokeWidth="6" />
         <line x1="3" y1="49" x2="32" y2="49" stroke="#2E7BFF" strokeWidth="6" />
-        <line x1="12" y1="64" x2="34" y2="64" stroke="#2E7BFF" strokeWidth="6" />
+        <line x1="12" y1="64" x2="34" y2="64" stroke="#00D084" strokeWidth="6" />
         <circle cx="10" cy="34" r="4.4" fill="#00B8FF" />
         <circle cx="3.5" cy="49" r="4.4" fill="#2E7BFF" />
-        <circle cx="12" cy="64" r="4.4" fill="#2E7BFF" />
+        <circle cx="12" cy="64" r="4.4" fill="#00D084" />
       </g>
 
       {/* cloud (gradient) hugging the top-right */}
@@ -75,8 +75,8 @@ export function Logo({
           }}
         >
           <span>disha</span>
-          <span style={{ color: "var(--cyan)" }}>cloud</span>
-          <span style={{ color: "var(--green)", fontWeight: 700 }}>.com</span>
+          <span style={{ color: "#00B8FF" }}>cloud</span>
+          <span style={{ color: "#00D084", fontWeight: 700 }}>.com</span>
         </span>
       )}
     </span>
