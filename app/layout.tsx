@@ -8,29 +8,30 @@ import Footer from "@/components/Footer";
 
 const SITE = "https://dishacloud.com";
 const DESC =
-  "ClinicOS by dishacloud is a complete operating system for modern clinics and hospitals — front desk, OPD, IPD, laboratory, pharmacy, HRMS and insights, on web and mobile.";
+  "dishacloud is a cloud software studio. We build web apps, mobile apps and AI products end to end, deploy them on AWS, and train developers in the MERN & MEAN stacks, React Native, Gen AI, and CI/CD. Build. Scale. Elevate.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   title: {
-    default: "ClinicOS by dishacloud — The OS for Modern Clinics & Hospitals",
-    template: "%s | ClinicOS by dishacloud",
+    default: "dishacloud — Build. Scale. Elevate. | Cloud Software Studio",
+    template: "%s | dishacloud",
   },
   description: DESC,
   keywords: [
-    "ClinicOS",
-    "clinic management software",
-    "hospital management system",
-    "HMS",
-    "OPD software",
-    "IPD software",
-    "laboratory information system",
-    "LIS",
-    "pharmacy POS",
-    "HRMS for hospitals",
-    "NABH software",
     "dishacloud",
-    "clinic software India",
+    "cloud software studio",
+    "web application development",
+    "mobile app development",
+    "MERN stack",
+    "MEAN stack",
+    "React Native",
+    "generative AI development",
+    "AWS deployment",
+    "CI/CD pipelines",
+    "full stack training",
+    "coding courses",
+    "ClinicOS",
+    "software company India",
   ],
   authors: [{ name: "dishacloud" }],
   creator: "dishacloud",
@@ -40,14 +41,14 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: SITE,
-    siteName: "ClinicOS by dishacloud",
-    title: "ClinicOS — The OS for Modern Clinics & Hospitals",
+    siteName: "dishacloud",
+    title: "dishacloud — Build. Scale. Elevate.",
     description: DESC,
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: "ClinicOS — The OS for Modern Clinics & Hospitals",
+    title: "dishacloud — Build. Scale. Elevate.",
     description: DESC,
   },
   robots: {
@@ -66,22 +67,31 @@ export const viewport: Viewport = {
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  name: "ClinicOS",
-  applicationCategory: "HealthApplication",
-  operatingSystem: "Web, iOS, Android",
+  "@type": "Organization",
+  name: "dishacloud",
   url: SITE,
+  email: "admindishacloud@gmail.com",
+  telephone: "+91-63828-30617",
+  slogan: "Build. Scale. Elevate.",
   description: DESC,
-  offers: { "@type": "Offer", category: "SaaS" },
-  featureList: [
-    "OPD / EMR & Appointments",
-    "IPD, Wards & Bedside Nursing",
-    "Laboratory (LIS) & NABL QA",
-    "Pharmacy POS & Cashier",
-    "HRMS, Payroll & Attendance",
-    "Insights, Reports & Accounting",
+  logo: `${SITE}/logo.png`,
+  sameAs: ["https://www.instagram.com/dishacloud"],
+  knowsAbout: [
+    "Web Application Development",
+    "Mobile App Development",
+    "MERN Stack",
+    "MEAN Stack",
+    "React Native",
+    "Generative AI",
+    "AWS Deployment",
+    "CI/CD Pipelines",
+    "Git & GitHub",
   ],
-  publisher: { "@type": "Organization", name: "dishacloud", url: SITE, email: "admindishacloud@gmail.com", telephone: "+91-63828-30617", slogan: "Build. Scale. Elevate." },
+  makesOffer: [
+    { "@type": "Offer", itemOffered: { "@type": "SoftwareApplication", name: "ClinicOS", applicationCategory: "HealthApplication", operatingSystem: "Web, iOS, Android", url: `${SITE}/clinicos` } },
+    { "@type": "Offer", itemOffered: { "@type": "Service", name: "Software development & cloud engineering" } },
+    { "@type": "Offer", itemOffered: { "@type": "Service", name: "Full-stack developer training" } },
+  ],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

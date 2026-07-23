@@ -1,23 +1,21 @@
-import Hero from "@/components/Hero";
-import Marquee from "@/components/Marquee";
-import Platform from "@/components/Platform";
-import FeatureCarousel from "@/components/FeatureCarousel";
-import AISection from "@/components/AISection";
-import Features from "@/components/Features";
+import CompanyHero from "@/components/company/CompanyHero";
+import TechStack from "@/components/company/TechStack";
+import Services from "@/components/company/Services";
+import Products from "@/components/company/Products";
+import Training from "@/components/company/Training";
 import About from "@/components/About";
-import CTA from "@/components/CTA";
+import CompanyCTA from "@/components/company/CompanyCTA";
 
 export default function Home() {
   return (
     <>
-      <Hero />
-      <Marquee />
-      <Platform />
-      <FeatureCarousel />
-      <AISection />
-      <Features />
+      <CompanyHero />
+      <TechStack />
+      <Services />
+      <Products />
+      <Training />
       <About />
-      <CTA />
+      <CompanyCTA />
     </>
   );
 }

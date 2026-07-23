@@ -2,13 +2,14 @@
 
 import { useState } from "react";
 import { Logo } from "./Logo";
-import { GMAIL_DEMO, PHONE_TEL, PHONE_DISPLAY } from "@/lib/contact";
+import { GMAIL_CONTACT, PHONE_TEL, PHONE_DISPLAY } from "@/lib/contact";
 
 const links = [
-  { href: "#product", label: "Product" },
-  { href: "#ai", label: "Intelligence" },
-  { href: "#capabilities", label: "Why ClinicOS" },
-  { href: "#about", label: "Studio" },
+  { href: "/#services", label: "Services" },
+  { href: "/#products", label: "Products" },
+  { href: "/#training", label: "Training" },
+  { href: "/clinicos", label: "ClinicOS" },
+  { href: "/#about", label: "Studio" },
 ];
 
 export default function Nav() {
@@ -31,7 +32,7 @@ export default function Nav() {
         className="container"
         style={{ display: "flex", alignItems: "center", justifyContent: "space-between", height: 72 }}
       >
-        <a href="#top" aria-label="dishacloud home">
+        <a href="/" aria-label="dishacloud home">
           <Logo size={34} />
         </a>
 
@@ -45,8 +46,8 @@ export default function Nav() {
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 5c0 8.3 6.7 15 15 15 .9 0 1.7-.6 1.9-1.5l.6-2.3a1.4 1.4 0 0 0-.8-1.6l-3-1.3a1.4 1.4 0 0 0-1.6.4l-.8 1a11.6 11.6 0 0 1-5-5l1-.8a1.4 1.4 0 0 0 .4-1.6L9.9 3.2a1.4 1.4 0 0 0-1.6-.8L6 3A1.9 1.9 0 0 0 4.5 5H4Z" fill="currentColor" /></svg>
             {PHONE_DISPLAY}
           </a>
-          <a href={GMAIL_DEMO} target="_blank" rel="noopener noreferrer" className="btn btn-primary" style={{ padding: "11px 22px", fontSize: "0.9rem" }}>
-            Book a demo
+          <a href={GMAIL_CONTACT} target="_blank" rel="noopener noreferrer" className="btn btn-primary" style={{ padding: "11px 22px", fontSize: "0.9rem" }}>
+            Start a project
           </a>
         </div>
 
@@ -73,8 +74,8 @@ export default function Nav() {
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 5c0 8.3 6.7 15 15 15 .9 0 1.7-.6 1.9-1.5l.6-2.3a1.4 1.4 0 0 0-.8-1.6l-3-1.3a1.4 1.4 0 0 0-1.6.4l-.8 1a11.6 11.6 0 0 1-5-5l1-.8a1.4 1.4 0 0 0 .4-1.6L9.9 3.2a1.4 1.4 0 0 0-1.6-.8L6 3A1.9 1.9 0 0 0 4.5 5H4Z" fill="currentColor" /></svg>
             {PHONE_DISPLAY}
           </a>
-          <a href={GMAIL_DEMO} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)} className="btn btn-primary" style={{ marginTop: 12, width: "100%" }}>
-            Book a demo
+          <a href={GMAIL_CONTACT} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)} className="btn btn-primary" style={{ marginTop: 12, width: "100%" }}>
+            Start a project
           </a>
         </div>
       )}
