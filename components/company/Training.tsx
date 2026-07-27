@@ -1,70 +1,11 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
+import Link from "next/link";
 import Reveal from "../Reveal";
-import { GMAIL_TRAINING } from "@/lib/contact";
+import { modules, plans, roadmap, type Module } from "@/lib/courses";
 
-type Course = {
-  no: string;
-  title: string;
-  level: string;
-  body: string;
-  learn: string[];
-  icon: React.ReactNode;
-};
-
-const courses: Course[] = [
-  {
-    no: "01",
-    title: "Full-Stack Web — MERN",
-    level: "Beginner → Job-ready",
-    body: "Build complete web apps with MongoDB, Express, React and Node — the industry-favourite JavaScript stack.",
-    learn: ["React & hooks, routing, state", "Node / Express REST APIs", "MongoDB, auth & JWT", "A real deployed capstone app"],
-    icon: <><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13 6l-2 12" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></>,
-  },
-  {
-    no: "02",
-    title: "Full-Stack Web — MEAN",
-    level: "Beginner → Job-ready",
-    body: "The Angular route to full-stack: MongoDB, Express, Angular and Node — typed, structured and enterprise-friendly.",
-    learn: ["Angular components & services", "TypeScript & RxJS basics", "Express APIs + MongoDB", "End-to-end MEAN project"],
-    icon: <><path d="M12 3 4 6l1.2 10L12 21l6.8-5L20 6 12 3Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" /><path d="M8.5 15 12 7l3.5 8M9.6 13h4.8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></>,
-  },
-  {
-    no: "03",
-    title: "Mobile Apps — React Native",
-    level: "Intermediate",
-    body: "Ship real iOS & Android apps from one codebase — navigation, native modules, and store publishing.",
-    learn: ["React Native & Expo", "Navigation & native APIs", "Offline, push & storage", "Publish to the app stores"],
-    icon: <><rect x="7" y="2" width="10" height="20" rx="2.5" stroke="currentColor" strokeWidth="1.6" /><path d="M11 18h2" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></>,
-  },
-  {
-    no: "04",
-    title: "Generative AI with Node",
-    level: "Intermediate",
-    body: "Add real AI to your apps — chatbots, copilots and RAG — using Node and modern LLM APIs, from prompt to product.",
-    learn: ["LLM APIs & prompt design", "Embeddings & RAG search", "Build a working AI copilot", "Ship AI features safely"],
-    icon: <><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" /></>,
-  },
-  {
-    no: "05",
-    title: "AWS Deployment & CI/CD",
-    level: "Intermediate",
-    body: "Take any app live and keep it live — containers, cloud servers and automated pipelines that deploy on every push.",
-    learn: ["Docker & containers", "Deploy to AWS (EC2 · S3)", "CI/CD with GitHub Actions", "Zero-downtime releases"],
-    icon: <><path d="M7 18a5 5 0 0 1-1-9.9A7 7 0 0 1 19.5 9 4.5 4.5 0 0 1 18 18H7Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" /><path d="M9 21h6M9.5 14.5 12 12l2.5 2.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></>,
-  },
-  {
-    no: "06",
-    title: "Git & GitHub",
-    level: "Foundation",
-    body: "The version-control every engineer needs — branches, merges, pull requests and clean collaboration workflows.",
-    learn: ["Git basics & branching", "Merges & conflict fixing", "Pull requests & reviews", "Team GitHub workflow"],
-    icon: <><circle cx="6" cy="6" r="2.4" stroke="currentColor" strokeWidth="1.6" /><circle cx="6" cy="18" r="2.4" stroke="currentColor" strokeWidth="1.6" /><circle cx="18" cy="8" r="2.4" stroke="currentColor" strokeWidth="1.6" /><path d="M6 8.4v7.2M18 10.4c0 3-2 4-5 4.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></>,
-  },
-];
-
-function Card({ c, i }: { c: Course; i: number }) {
+function ModuleCard({ c, i }: { c: Module; i: number }) {
   const reduce = useReducedMotion();
   return (
     <motion.article
@@ -82,7 +23,7 @@ function Card({ c, i }: { c: Course; i: number }) {
         </span>
         <span className="course-card__no">{c.no}</span>
       </div>
-      <span className="course-card__level">{c.level}</span>
+      <span className="course-card__level">Included module</span>
       <h3 className="course-card__title">{c.title}</h3>
       <p className="course-card__body">{c.body}</p>
       <ul className="course-card__learn">
@@ -97,46 +38,142 @@ function Card({ c, i }: { c: Course; i: number }) {
   );
 }
 
+function PlanCard({ id }: { id: string }) {
+  const p = plans.find((x) => x.id === id)!;
+  return (
+    <div className={`plan-card ${p.featured ? "plan-card--featured" : ""}`}>
+      {p.featured && <span className="plan-card__flag">Most popular</span>}
+      <h3 className="plan-card__name">{p.name}</h3>
+      <p className="plan-card__tagline">{p.tagline}</p>
+      <div className="plan-card__split">
+        <div className="plan-card__leg">
+          <span className="plan-card__num">{p.classMonths}</span>
+          <span className="plan-card__unit">months<br />classes</span>
+        </div>
+        <span className="plan-card__plus">+</span>
+        <div className="plan-card__leg">
+          <span className="plan-card__num">{p.internMonths}</span>
+          <span className="plan-card__unit">months<br />internship</span>
+        </div>
+      </div>
+      <span className="plan-card__total">{p.duration}</span>
+      <ul className="plan-card__perks">
+        {p.perks.map((perk) => (
+          <li key={perk}>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M5 12l4.5 4.5L19 7" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            {perk}
+          </li>
+        ))}
+      </ul>
+      <Link href={`/register?plan=${p.id}`} className={`btn ${p.featured ? "btn-primary" : "btn-ghost"}`} style={{ width: "100%" }}>
+        Enroll — {p.name}
+      </Link>
+    </div>
+  );
+}
+
 export default function Training() {
   return (
     <section id="training" className="section-pad">
       <div className="container">
-        <div style={{ textAlign: "center", maxWidth: "30ch", margin: "0 auto 18px" }}>
+        <div style={{ textAlign: "center", maxWidth: "34ch", margin: "0 auto 18px" }}>
           <Reveal><p className="eyebrow" style={{ justifyContent: "center", marginBottom: 20 }}>Learn with dishacloud</p></Reveal>
           <Reveal delay={0.05}>
-            <h2 className="h2">Become a <span className="grad-text">full-stack engineer.</span></h2>
+            <h2 className="h2">One program. <span className="grad-text">Become a full-stack engineer.</span></h2>
           </Reveal>
         </div>
         <Reveal delay={0.1}>
-          <p className="lede" style={{ textAlign: "center", margin: "0 auto 20px", maxWidth: "60ch" }}>
-            Hands-on, project-based training taught by a working engineer — not just theory.
-            You&apos;ll build real apps and deploy them the way the industry actually does.
+          <p className="lede" style={{ textAlign: "center", margin: "0 auto 20px", maxWidth: "62ch" }}>
+            Not scattered courses — a single, complete program that takes you from your first
+            line of code to a deployed, portfolio-ready engineer, with a real internship built in.
           </p>
         </Reveal>
         <Reveal delay={0.14}>
           <div className="train-facts">
             <span>Live &amp; mentor-led</span>
             <span>Build real projects</span>
-            <span>Deploy to the cloud</span>
+            <span>Internship included</span>
             <span>Portfolio-ready</span>
           </div>
         </Reveal>
 
+        {/* Two plans */}
+        <Reveal delay={0.12}>
+          <div className="plan-grid">
+            {plans.map((p) => (
+              <PlanCard key={p.id} id={p.id} />
+            ))}
+          </div>
+        </Reveal>
+
+        {/* What's inside the one package */}
+        <Reveal delay={0.1}>
+          <div className="modules-head">
+            <h3 className="modules-title">Everything is included in the package</h3>
+            <Link href="/program" className="modules-link">
+              See full program details
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            </Link>
+          </div>
+        </Reveal>
+
         <div className="course-grid">
-          {courses.map((c, i) => (
-            <Card key={c.no} c={c} i={i} />
+          {modules.map((c, i) => (
+            <ModuleCard key={c.no} c={c} i={i} />
           ))}
+        </div>
+
+        {/* Roadmap — the step-by-step learning path */}
+        <div className="train-roadmap">
+          <Reveal delay={0.05}>
+            <div style={{ textAlign: "center", maxWidth: "40ch", margin: "0 auto 40px" }}>
+              <p className="eyebrow" style={{ justifyContent: "center", marginBottom: 16 }}>Your roadmap</p>
+              <h3 className="h2" style={{ fontSize: "clamp(1.5rem,3.4vw,2.4rem)" }}>
+                From first commit to <span className="grad-text">job-ready</span>
+              </h3>
+            </div>
+          </Reveal>
+          <ol className="roadmap">
+            {roadmap.map((phase, i) => (
+              <motion.li
+                key={phase.title}
+                className="roadmap__step"
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{ duration: 0.6, delay: (i % 2) * 0.06, ease: [0.16, 1, 0.3, 1] }}
+              >
+                <div className="roadmap__marker">
+                  <span className="roadmap__num">{i + 1}</span>
+                </div>
+                <div className="roadmap__body panel">
+                  <div className="roadmap__head">
+                    <h4 className="roadmap__title">{phase.title}</h4>
+                    <span className="roadmap__dur">{phase.window}</span>
+                  </div>
+                  <ul className="roadmap__items">
+                    {phase.items.map((it) => (
+                      <li key={it}>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12l4.5 4.5L19 7" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                        {it}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </motion.li>
+            ))}
+          </ol>
         </div>
 
         <Reveal delay={0.1}>
           <div className="train-cta">
             <div>
               <h3 style={{ fontSize: "1.35rem", marginBottom: 6 }}>Ready to start building?</h3>
-              <p className="muted" style={{ fontSize: "0.96rem" }}>Tell us your background and the track you want — we&apos;ll help you pick.</p>
+              <p className="muted" style={{ fontSize: "0.96rem" }}>Pick a plan and enroll — we&apos;ll help you get set up.</p>
             </div>
-            <a href={GMAIL_TRAINING} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
-              Enquire about courses <Arrow />
-            </a>
+            <Link href="/register" className="btn btn-primary">
+              Enroll now <Arrow />
+            </Link>
           </div>
         </Reveal>
       </div>

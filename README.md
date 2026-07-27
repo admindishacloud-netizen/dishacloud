@@ -11,6 +11,42 @@ Built with **Next.js 14 (App Router)**, TypeScript, Framer Motion + Lenis smooth
 |---|---|
 | `/` | **Company** — story, services (web/mobile/Gen AI/cloud), tech stack, products, **training courses**, studio, contact. |
 | `/clinicos` | **Product** — the full ClinicOS clinic/hospital OS tour (modules, AI copilot, why it, screenshots). |
+| `/program` | **The Full-Stack Program** — one package: all six modules, a step-by-step roadmap, and the two enrolment plans. |
+| `/register` | **Student registration** — public enrolment form; saves to MongoDB. Deep-links a plan via `?plan=accelerate` / `?plan=career-pro`. |
+| `/login` | **Admin sign in** — credential login that sets a signed session cookie. Not linked from the public site — reachable only by typing the URL. |
+| `/admin` | **Admin dashboard** — protected; lists registered students with search, plan filter, stats and a detail drawer. |
+
+### One package, two plans
+Training is **not** separate courses — it's a single program that bundles all six modules
+(MERN, MEAN, React Native, Gen AI, AWS & CI/CD, Git) plus a real internship. There are only
+two enrolment plans, defined in `lib/courses.tsx` (`plans`):
+
+| Plan | Classes | Internship |
+|---|---|---|
+| **Accelerate** | 4 months | 2 months |
+| **Career Pro** | 6 months | 6 months |
+
+## Student enrolment (full-stack)
+A registration + admin flow backed by **MongoDB** through **Next.js route handlers** (the Node backend):
+
+| API route | Method | Auth | Purpose |
+|---|---|---|---|
+| `/api/students` | `POST` | public | Save a student registration |
+| `/api/students` | `GET` | admin | List all students |
+| `/api/auth/login` | `POST` | — | Sign in, set session cookie |
+| `/api/auth/logout` | `POST` | — | Clear session |
+
+Backend lives in `lib/mongodb.ts` (cached Mongoose connection), `lib/models/Student.ts` (schema) and `lib/auth.ts` (HMAC-signed cookie session + credential check).
+
+### Configure (`.env.local`)
+Copy `.env.example` → `.env.local` and set:
+```bash
+MONGODB_URI=mongodb://127.0.0.1:27017/dishacloud   # or a MongoDB Atlas URI
+ADMIN_USER=admin
+ADMIN_PASS=change-this-password
+SESSION_SECRET=a-long-random-string
+```
+Defaults let it run locally out of the box (admin / `dishacloud123`) — **change these before deploying.**
 
 ## Structure
 - Company home components live in `components/company/` (`CompanyHero`, `BuildPipeline`, `Services`, `TechStack`, `Products`, `Training`, `CompanyCTA`).
@@ -54,7 +90,9 @@ Also deployable on Netlify, Cloudflare Pages, or any Node host (`npm run build &
 | Company headline | `components/company/CompanyHero.tsx` |
 | Services / deliverables | `services` array in `components/company/Services.tsx` |
 | Tech stack list | `stack` array in `components/company/TechStack.tsx` |
-| Training courses | `courses` array in `components/company/Training.tsx` |
+| Program modules, roadmap & plans | `lib/courses.tsx` (`modules`, `roadmap`, `plans`) |
+| Student schema | `lib/models/Student.ts` |
+| Admin credentials / session | `.env.local` (see above) + `lib/auth.ts` |
 | Products showcase | `components/company/Products.tsx` |
 | ClinicOS copy / modules | `components/Hero.tsx`, `components/Platform.tsx` |
 | SEO / domain | `SITE` + `metadata` in `app/layout.tsx`, `app/sitemap.ts`, `app/robots.ts` |
